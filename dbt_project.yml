@@ -1,0 +1,39 @@
+
+name: 'dbt_edutrack'
+version: '1.0.0'
+config-version: 2
+
+# This setting configures which "profile" dbt uses for this project.
+profile: 'edutrack'
+
+
+model-paths: ["models"]
+analysis-paths: ["analyses"]
+test-paths: ["tests"]
+seed-paths: ["seeds"]
+macro-paths: ["macros"]
+snapshot-paths: ["snapshots"]
+
+target-path: "target"
+clean-targets:
+  - "target"
+  - "dbt_packages"
+
+models:
+  dbt_edutrack:
+    staging:
+      +materialized: view
+      +schema: staging
+      +tags: staging
+    intermidiate:
+       +materialized: table
+       +schema: intermidiate
+       +tags: intermediate
+    mart:
+      +materialized: table
+      +schema: mart
+      +tags: marts
+
+
+
+
